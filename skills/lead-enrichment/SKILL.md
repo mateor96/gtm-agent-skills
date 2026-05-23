@@ -39,7 +39,7 @@ For each lead, write **all missing columns in a single UPDATE**: Notes, Fit Scor
 
 ## Execution steps
 
-1. **Check pending counts.** Run the three queries in `pending.sql`. Report counts.
+1. **Check pending counts.** Run the three queries in `skills/lead-enrichment/pending.sql`. Report counts.
 
 2. **Fetch leads.** Prioritize leads missing the most columns.
 
@@ -66,7 +66,7 @@ For each lead, write **all missing columns in a single UPDATE**: Notes, Fit Scor
    - Fit Score 1–4 → see `prompts/fit-score.md`
    - Contact Person → see `prompts/contact-person.md` (confidence ≥ 0.70 only)
 
-5. **Acquire lock.** Check `leads/enrichment/.locks/full.lock`. If it exists, abort. Otherwise write it with the current ISO timestamp.
+5. **Acquire lock.** Check `.locks/agent-1.lock` (or `agent-N.lock` for parallel runs). If it exists and is less than 2 hours old, abort. Otherwise write it with the current ISO timestamp.
 
 6. **Write results.** One UPDATE per lead:
    ```sql
@@ -77,7 +77,7 @@ For each lead, write **all missing columns in a single UPDATE**: Notes, Fit Scor
    Escape all single quotes by doubling them (`'` → `''`).
    In `--dry-run` mode: print intended writes, skip UPDATE and lock.
 
-7. **Release lock.** Delete `leads/enrichment/.locks/full.lock`.
+7. **Release lock.** Delete `.locks/agent-1.lock` (or your agent's lock file).
 
 8. **Append JSONL log.** One record per lead:
    ```json
@@ -88,10 +88,10 @@ For each lead, write **all missing columns in a single UPDATE**: Notes, Fit Scor
 
 ## Lock file
 
-Path: `leads/enrichment/.locks/full.lock`
+Path: `.locks/agent-1.lock` (single agent) or `.locks/agent-N.lock` (parallel agents)
 Content: ISO timestamp (e.g. `2026-05-08T20:00:00.000Z`)
 
-For parallel agents, use per-agent locks: `agent-1.lock`, `agent-2.lock`, etc.
+Always use per-agent locks so parallel runs never share a lock file. Even for a single-agent run, name it `agent-1.lock` to keep cleanup commands consistent.
 
 ## Default batch sizes
 

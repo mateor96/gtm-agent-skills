@@ -47,14 +47,22 @@ Set `has_enough_info: false` ONLY when Notes contain essentially nothing usable 
 # Special rules
 
 ## Closure markers
-If Notes contain any of these phrases (case-insensitive): "permanently closed", "has closed", "dauerhaft geschlossen", "wir sagen tschüss", "drastically reduced hours" — set `has_enough_info: false` and include the trigger phrase in your reasoning. Still output a best-guess score for analytics.
+If Notes contain any phrase indicating closure, set `has_enough_info: false` and include the trigger phrase in your reasoning. Still output a best-guess score for analytics.
 
-## Tier priors
-If Notes contain an explicit self-label or rating, use it as your baseline before reading other signals:
-- "TIER 1" or self-rating ≥ 8/10 → start from 4
-- "TIER 2" or self-rating 5–7/10 → start from 3
+Closure phrases vary by market — adapt this list to your target geography. Examples:
+- **English:** "permanently closed", "has closed", "we're closing", "last day", "closing down"
+- **German:** "dauerhaft geschlossen", "wir schließen", "wir sagen tschüss", "letzter Tag"
+- **French:** "définitivement fermé", "nous fermons", "fermeture définitive"
+- **Dutch:** "definitief gesloten", "we sluiten", "laatste dag"
+- **Nordic:** "stängt för gott", "vi stenger", "lukket for altid"
+- **Indirect signals:** "drastically reduced hours", "closed until further notice", review spike with "closed" comments
 
-Adjust ±1 only if other evidence strongly contradicts the tier.
+## Quality-tier priors (optional)
+If your profiling step assigns an explicit quality tier or self-rating to a lead, you can use it as a baseline:
+- High-quality signal (e.g. own roastery, award nominee, top-rated in city) → start from 4
+- Solid but unexceptional signal → start from 3
+
+Adjust ±1 only if other evidence in the Notes strongly contradicts the signal. If you don't use a tiering system, ignore this section.
 
 ## Active buyer signal
 If your product (or its direct equivalent) is already on their menu, score 4 unless a strong negative signal overrides. Note "active buyer — supplier-switch conversation" in reasoning.

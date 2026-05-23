@@ -79,13 +79,23 @@ Good: "DM @venue via Instagram. Lead with their sustainability ethos — positio
 
 # Research process
 
-1. Fetch the venue's website: homepage → About → Impressum/Legal → Menu/Products → Press
+1. Fetch the venue's website: homepage → About → Legal/Impressum/Mentions légales/Colofon → Menu/Products → Press
 2. Read Instagram bio and last 6–12 posts for tone, products, aesthetic
 3. Web search `"<name>" "<city>" review` — read top 2–3 results
 4. Web search `"<name>" "<city>" [YOUR_PRODUCT]` — check if product already on menu
 5. Compose profile. Cross-check any load-bearing claim (founder name, award, product) before writing.
 
 Cap at ~4 page fetches per lead. If you have enough for a confident profile after 2, stop.
+
+---
+
+# Chain and franchise venues
+
+If the venue is part of a chain (more than ~5–10 locations nationally), note it in FACTUAL PROFILE: "Part of X-location chain." Adjust the OUTREACH ANGLE accordingly — chains typically have central purchasing, so the outreach target shifts to the procurement or category buyer, not the local manager.
+
+If it's a small regional group (2–4 locations, clearly owner-operated), treat it as independent. Note the number of locations in FACTUAL PROFILE.
+
+Do not write a speculative profile for a venue that is clearly a corporate franchise with no local purchasing authority — flag it and let the fit scorer assign a 1.
 
 ---
 

@@ -49,12 +49,11 @@ Work one segment at a time to get outreach-ready leads faster:
 
 ## Lock files
 
-Each task acquires a lock at `leads/enrichment/.locks/<task>.lock` before writing.
-Prevents concurrent sessions from colliding on the same lead.
+Each agent acquires a lock at `.locks/agent-N.lock` before writing (single-agent runs use `.locks/agent-1.lock`). Prevents concurrent sessions from colliding on the same lead.
 
 If a lock is stale (session crashed without cleanup):
 ```bash
-rm leads/enrichment/.locks/*.lock
+rm -f .locks/*.lock
 ```
 
 ## Log files
@@ -71,7 +70,7 @@ After each scoring batch, check the distribution. Healthy baselines depend on yo
 Pick 2–3 random profiles per batch and verify:
 - Factual section contains verifiable facts, not inferences
 - No invented names, awards, or quotes
-- MATCHA FIT (or equivalent) references specific signals, not generic praise
+- [YOUR_PRODUCT] FIT references specific signals, not generic praise
 - Outreach angle is tactical, not generic ("reach out about wholesale")
 
 Maintain 2–3 canonical reference profiles in your DB. Spot-check new profiles against them.
@@ -89,7 +88,7 @@ Format should be `Firstname Lastname, Role` — never a job title without a name
 
 Before any bulk run, clear stale locks from previous sessions:
 ```bash
-rm -f leads/enrichment/.locks/*.lock
+rm -f .locks/*.lock
 ```
 
 ## Incremental resumption

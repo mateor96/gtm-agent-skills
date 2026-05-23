@@ -12,7 +12,7 @@ Discover new B2B prospects matching your ICP (Ideal Customer Profile) and write 
 - Instagram hashtag/location scraping
 - Directory sites (Yelp, TripAdvisor, OpenStreetMap Overpass API)
 - LinkedIn company search (for B2B service businesses)
-- Geheimtipp-style editorial lists
+- Editorial and curated city guides (local food media, award shortlists, etc.)
 
 ## Planned argument grammar
 
