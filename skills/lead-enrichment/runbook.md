@@ -28,9 +28,14 @@ Stop a loop: type anything in the prompt, or close the session.
 For large backlogs, partition leads across multiple background agents:
 
 ```bash
-# 1. Pull leads to file
-python scripts/partition.py --project YOUR_DB_PROJECT_ID --table YOUR_TABLE \
-  --filter "\"Notes\" IS NULL" --agents 4 --out /tmp/enrich
+# 1. Query leads via Supabase MCP (run this SQL in Claude Code):
+#    SELECT id, "Name", "City", "Website", "Instagram", "Email", "Phone",
+#           "Address", "Contact Person", "Fit Score", "Notes"
+#    FROM YOUR_TABLE
+#    WHERE "Notes" IS NULL OR length("Notes") < 200
+#    ORDER BY created_at ASC LIMIT 400;
+# Save the result as leads.json, then partition it:
+python scripts/partition.py --input-file leads.json --agents 4 --out /tmp/enrich
 
 # 2. Spawn agents (Claude Code background agents, one per partition)
 # Each agent reads /tmp/enrich_agent_N.json and processes its slice
@@ -58,7 +63,7 @@ rm -f .locks/*.lock
 
 ## Log files
 
-Written to `leads/enrichment/logs/<task>-<ISO>.jsonl`. One record per lead.
+Written to `.logs/agent-N-<ISO-date>.jsonl` (e.g. `.logs/agent-1-2026-05-23.jsonl`). One record per lead.
 These are append-only and safe to inspect mid-run.
 
 ## Quality checks

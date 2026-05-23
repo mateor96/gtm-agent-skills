@@ -36,7 +36,7 @@ If no duplicate is found:
 - `"name+city"` — same venue name (normalized) and same city
 - `"website"` — same website URL (after normalization)
 - `"address"` — same street address and city
-- `"name+city+address"` — full triple match (highest confidence)
+- `"name+city+website"` — name, city, and website all match (highest confidence)
 
 ---
 
@@ -64,7 +64,7 @@ Stop at the first confident match (confidence ≥ 0.85). Below 0.85, report as n
 
 ## Step 3 — Break ties
 
-If both name+city and website match, report `match_type: "name+city+address"` and use the highest confidence.
+If both name+city and website match, report `match_type: "name+city+website"` and use the highest confidence.
 
 ---
 

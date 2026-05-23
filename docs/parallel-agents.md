@@ -25,23 +25,43 @@ Split leads into N non-overlapping slices. Spawn N background agents. Each agent
 
 ### 1. Query and partition
 
+Run the target query via the Supabase MCP (`execute_sql`) and save the result as JSON:
+
+```sql
+SELECT id, "Name", "City", "Venue Type", "Website", "Instagram",
+       "Email", "Phone", "Address", "Contact Person", "Fit Score", "Notes"
+FROM YOUR_TABLE
+WHERE "Notes" IS NULL OR length("Notes") < 200
+ORDER BY created_at ASC
+LIMIT 400;
+```
+
+Then partition the saved JSON:
+
 ```bash
 python skills/lead-enrichment/scripts/partition.py \
-  --project YOUR_PROJECT_ID \
-  --filter '"Notes" IS NULL OR length("Notes") < 200' \
+  --input-file leads.json \
   --agents 4 \
-  --limit 400 \
   --out /tmp/enrich
 ```
 
 Output: `/tmp/enrich_agent_1.json` through `/tmp/enrich_agent_4.json`
 
-For complex filters (e.g. joining columns), use `mcp__execute_sql` to query and Python to parse and write the JSON files manually.
+For simple IS NULL filters, the REST mode also works without a pre-query step:
+
+```bash
+python skills/lead-enrichment/scripts/partition.py \
+  --project YOUR_PROJECT_ID \
+  --null-column Notes \
+  --agents 4 \
+  --limit 400 \
+  --out /tmp/enrich
+```
 
 ### 2. Clear stale locks
 
 ```bash
-rm -f leads/enrichment/.locks/*.lock
+rm -f .locks/*.lock
 ```
 
 ### 3. Spawn background agents
@@ -58,7 +78,7 @@ In Claude Code, spawn one agent per partition file with `run_in_background: true
 
 Background agents notify when complete. Check partial output files if you need mid-run status.
 
-Each agent writes its own log: `leads/enrichment/logs/agent-N-run.jsonl`
+Each agent writes its own log: `.logs/agent-N-<ISO-date>.jsonl`
 
 ## Why per-agent lock files, not one shared lock?
 
@@ -99,6 +119,6 @@ With 4 parallel agents, multiply leads/hour by ~3.5× (some overhead from contex
 | Symptom | Cause | Fix |
 |---|---|---|
 | Agent stops mid-batch | Stall on bulk write | Already-written leads safe in DB; restart with same partition, already-done leads auto-skipped |
-| `Lock already exists` | Previous session crashed | `rm leads/enrichment/.locks/agent-N.lock` |
+| `Lock already exists` | Previous session crashed | `rm .locks/agent-N.lock` |
 | Duplicate entries in log | Agent restarted after partial run | Harmless — log is for audit, DB is the source of truth |
 | Agent writes wrong leads | Partition overlap | Never happens if partition.py is used; check your manual partition logic if splitting by hand |

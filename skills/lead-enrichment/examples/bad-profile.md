@@ -75,9 +75,9 @@ alternative beverage visible on menu (opportunity, not existing supplier).
 
 OUTREACH ANGLE:
 DM @wildflowercafe_bristol on Instagram. Lead with producer-to-cup framing: "You
-let your coffee farmers speak — we do the same for our Uji farmers." Offer a
-sample flight with a one-page farm origin sheet. Ask if they'd consider adding a
-ceremonial bowl to their weekend menu alongside filter.
+let your coffee farmers speak — we do the same for our [YOUR_ORIGIN] farmers."
+Offer a sample with a one-page farm origin sheet. Ask if they'd consider adding
+a [YOUR_FORMAT] to their weekend menu alongside filter.
 ```
 
 **Why this is good:**

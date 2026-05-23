@@ -74,7 +74,7 @@ Websites must publish a colofon or legal notice with KvK number. Look for:
 ## United Kingdom (UK)
 No mandatory Impressum-style page. Look for:
 - Named director on the About or Team page with a management title. Confidence 0.80.
-- Companies House listing (companies.ch.gov.uk) — confirms director name. Confidence 0.85.
+- Companies House listing (find.companieshouse.gov.uk) — confirms director name. Confidence 0.85.
 - "Owner", "Director", "Proprietor" on the Contact or About page. Confidence 0.80.
 
 ## Nordics (SE, DK, NO, FI)

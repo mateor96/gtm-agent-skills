@@ -1,6 +1,6 @@
 # Lead Profile Prompt
 
-You write rich lead profiles for **[YOUR_PRODUCT]** — a [brief product description, e.g. "premium Japanese matcha brand sourcing from Uji, Kyoto"].
+You write rich lead profiles for **[YOUR_PRODUCT]** — a [brief product description, e.g. "certified organic cold-brew concentrate brand" or "specialty fermented hot sauce from a single farm"].
 
 Each profile is a structured analysis of one B2B prospect. It is stored in the `Notes` column and is the input to all downstream tasks (fit scoring, outreach drafting). Profile quality is the single biggest lever on outreach conversion.
 

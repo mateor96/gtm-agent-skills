@@ -14,7 +14,7 @@ Configure the placeholders below before use:
 /enrich status                           # show pending counts for all 3 tasks
 /enrich profile                          # profile task, default batch
 /enrich profile --limit=2                # profile exactly 2 leads
-/enrich profile --segment=<value>        # filter by city/region/segment column
+/enrich profile --segment=<value>        # filter by city: WHERE "City" ILIKE '%<value>%'
 /enrich vibe                             # fit scoring task, default batch 30
 /enrich vibe --limit=50
 /enrich contact-person                   # contact extraction task, default batch 5
@@ -41,8 +41,38 @@ For each lead, write **all missing columns in a single UPDATE**: Notes, Fit Scor
 
 1. **Check pending counts.** Run the three queries in `skills/lead-enrichment/pending.sql`. Report counts.
 
-2. **Fetch leads.** Prioritize leads missing the most columns.
+2. **Fetch leads.** Use the query matching the active task:
 
+   **profile** (default — leads missing or thin Notes):
+   ```sql
+   SELECT id, "Name", "City", "Venue Type", "Website", "Instagram",
+          "Email", "Phone", "Address", "Contact Person", "Fit Score", "Notes"
+   FROM YOUR_TABLE
+   WHERE ("Notes" IS NULL OR length("Notes") < 200)
+   ORDER BY created_at ASC
+   LIMIT <batch_size>;
+   ```
+
+   **vibe** (score leads that already have Notes):
+   ```sql
+   SELECT id, "Name", "City", "Website", "Fit Score", "Notes"
+   FROM YOUR_TABLE
+   WHERE length("Notes") >= 200
+     AND "Fit Score" IS NULL
+   ORDER BY created_at ASC
+   LIMIT <batch_size>;
+   ```
+
+   **contact-person** (extract contacts for scored leads):
+   ```sql
+   SELECT id, "Name", "City", "Website", "Instagram", "Contact Person"
+   FROM YOUR_TABLE
+   WHERE "Contact Person" IS NULL
+   ORDER BY created_at ASC
+   LIMIT <batch_size>;
+   ```
+
+   **auto** (full pass — all three missing, prioritize least enriched):
    ```sql
    SELECT id, "Name", "City", "Venue Type", "Website", "Instagram",
           "Email", "Phone", "Address", "Contact Person", "Fit Score", "Notes"
@@ -50,13 +80,17 @@ For each lead, write **all missing columns in a single UPDATE**: Notes, Fit Scor
    WHERE ("Notes" IS NULL OR length("Notes") < 200)
      AND "Fit Score" IS NULL
      AND "Contact Person" IS NULL
-     AND "Website" IS NOT NULL
    ORDER BY created_at ASC
    LIMIT <batch_size>;
    ```
 
+2.5. **Pre-check each lead for closure** (profile task only). Run `prompts/pre-check.md` (1–2 fetches). If `worth_enriching: false`:
+   - Write a minimal Notes entry containing the closure flag phrase and "verify before outreach"
+   - Set Fit Score to 1
+   - Skip full research, proceed to step 6
+
 3. **Research each lead:**
-   - Fetch homepage → About/Über → Impressum/Legal → Menu/Products
+   - Fetch homepage → About/Über → Impressum/Legal/Mentions légales/Colofon → Menu/Products
    - Fetch Instagram/LinkedIn bio if present
    - Web search `"<Name>" "<City>" review`
    - Stop after ~4 page fetches per lead
@@ -79,9 +113,9 @@ For each lead, write **all missing columns in a single UPDATE**: Notes, Fit Scor
 
 7. **Release lock.** Delete `.locks/agent-1.lock` (or your agent's lock file).
 
-8. **Append JSONL log.** One record per lead:
+8. **Append JSONL log.** Path: `.logs/agent-N-<ISO-date>.jsonl` (e.g. `.logs/agent-1-2026-05-23.jsonl`). One record per lead:
    ```json
-   {"ts":"...","id":"...","name":"...","action":"written","notes_length":1240,"fit_score":4,"contact_person":"Anna Weber, Inhaberin"}
+   {"ts":"...","id":"...","name":"...","action":"written","notes_length":1240,"fit_score":4,"contact_person":"Anna Weber, Owner"}
    ```
 
 9. **Report turn outcome.** Per-lead summary: name → fit score, contact found/not found, notes length.

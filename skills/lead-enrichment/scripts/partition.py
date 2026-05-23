@@ -88,7 +88,11 @@ def main():
         help="Supabase project ID (REST API mode; IS NULL filters only)",
     )
 
-    parser.add_argument("--table", default="public.leads", help="Table name (REST API mode)")
+    parser.add_argument(
+        "--table",
+        default="leads",
+        help="Table name only, no schema prefix (REST API mode). PostgREST serves the public schema by default.",
+    )
     parser.add_argument(
         "--null-column",
         help='Filter rows where this column IS NULL (REST API mode), e.g. "Notes"',
@@ -107,6 +111,13 @@ def main():
         print(f"Loading leads from {args.input_file}...")
         with open(args.input_file, encoding="utf-8") as f:
             leads = json.load(f)
+        if not isinstance(leads, list):
+            print(
+                f"Error: {args.input_file} must contain a JSON array, got {type(leads).__name__}.\n"
+                "If you saved a raw PostgREST response, extract the array first:\n"
+                '  python -c "import json,sys; d=json.load(open(sys.argv[1])); json.dump(d[\'data\'] if \'data\' in d else d, open(sys.argv[2],\'w\'))" response.json leads.json'
+            )
+            sys.exit(1)
         print(f"Loaded {len(leads)} leads.")
 
     else:  # --project (REST API mode)

@@ -31,7 +31,7 @@ Skills are loaded by Claude Code from `.claude/skills/<name>/SKILL.md`. When you
 ## Setup
 
 1. Copy a skill folder into your project's `.claude/skills/` directory
-2. **Global find-replace:** replace `[YOUR_PRODUCT]` with your product name and `YOUR_TABLE` with your table name across all files in the skill folder. These placeholders appear in `SKILL.md`, `prompts/profile.md`, `prompts/fit-score.md`, and `runbook.md`.
+2. **Global find-replace:** replace `YOUR_PRODUCT` with your product name and `YOUR_TABLE` with your table name across all files in the skill folder. These placeholders appear in `SKILL.md`, `prompts/profile.md`, `prompts/fit-score.md`, and `runbook.md`.
 3. Edit `prompts/fit-score.md` — define what a score of 4 vs 1 looks like for your specific product
 4. Set up your database MCP connection — see [docs/setup-mcp.md](./docs/setup-mcp.md)
 5. Run `/enrich status` to verify the skill loads and counts your pending leads

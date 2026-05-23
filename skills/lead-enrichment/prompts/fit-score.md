@@ -11,20 +11,16 @@ Score on a 1–4 integer scale. Configure the rubric below for your product befo
 Replace the descriptions with signals specific to your product and ICP.
 
 - **4 = Excellent fit.**
-  [Describe your ideal customer: e.g. specialty coffee culture with own roastery, award recognition, quality-craft ethos, existing premium alternative beverage range.]
-  Example: a café roasting its own single-origin beans, nominated for a national specialty-coffee award.
+  [Describe your ideal customer — cite 2–3 specific signals: sourcing philosophy, certifications, awards, existing premium range, demographic. Example: "own production facility, direct-trade ethos, award nomination, affluent health-conscious demographic."]
 
 - **3 = Good fit.**
-  [Describe a strong but not ideal customer: e.g. quality-conscious café with premium positioning, relevant aesthetic, health/sustainability values, no specialty coffee but clear quality ethos.]
-  Example: family-run café with homemade food, Scandinavian-minimal interior, Instagram-worthy presentation.
+  [Describe a strong but not ideal customer — quality positioning without the tier-4 signals. Example: "premium-positioned independent venue, sustainability messaging, relevant aesthetic, no direct-trade sourcing signal but clear quality ethos."]
 
 - **2 = Medium-low fit.**
-  [Describe a weak fit: e.g. generic category without specialty positioning, wellness studio without café component, single-product novelty venue, mass-market feel.]
-  Example: generic bakery chain, wellness studio with no beverage offering, single-product novelty café.
+  [Describe a weak fit — right category but generic execution. Example: "correct venue type but mass-market pricing, no quality signals, chain feel or franchise structure."]
 
 - **1 = Poor fit.**
-  [Describe a clear non-fit: e.g. fast food, pure restaurant/hotel kitchen, gas station café, venue where your product would be incongruous.]
-  Example: Tex-Mex restaurant, hotel banquet kitchen, fast food franchise.
+  [Describe a clear non-fit — wrong category, incongruous, or corporate chain with central purchasing. Example: "fast food operator, hotel banquet kitchen, corporate franchise with no local purchasing authority."]
 
 ---
 
