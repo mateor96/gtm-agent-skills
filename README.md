@@ -4,6 +4,8 @@ A collection of Claude Code skills for AI-powered B2B go-to-market operations.
 
 Each skill is a self-contained agent definition: a `SKILL.md` that Claude Code loads as a slash command, a `runbook.md` for operating it, and prompt templates that encode your research and scoring logic.
 
+> **Origin:** this framework was extracted from a real implementation built for a premium Japanese matcha brand doing wholesale outreach across Europe. The lead enrichment skill has been running in production against a table of 10,000+ café and restaurant leads. It's been generalized here so it works for any product sold B2B to physical venue businesses.
+
 ## Skills
 
 | Skill | Command | What it does | Status |
