@@ -12,6 +12,24 @@ Each skill is a self-contained agent definition: a `SKILL.md` that Claude Code l
 | [Lead Generation](./skills/lead-generation/) | `/generate` | Finds new prospects matching your ICP | 🚧 Planned |
 | [Outreach](./skills/outreach/) | `/outreach` | Drafts personalized first-contact messages | 🚧 Planned |
 
+## Who this is for
+
+These skills are designed for **physical venue businesses** with a public web presence: cafés, restaurants, bars, studios, gyms, shops, hotels, wellness and beauty spaces. If you sell a B2B product to that kind of venue — food or beverage ingredients, equipment, hospitality software, retail products — the enrichment skill works with minimal adaptation.
+
+**What it handles well:**
+- Any venue with a website, Instagram, or legal disclosure page
+- European markets: DE/AT/CH (Impressum), FR (Mentions légales), NL/BE (Colofon), UK, Nordics
+- US and other markets via About/Team page and web search fallbacks
+- Small independents and owner-operated groups (2–10 locations)
+
+**Where it breaks down:**
+- **Pure B2B / SaaS targets** — the research pattern assumes a consumer-facing venue. A software company or logistics firm has no Impressum with an owner name and no Instagram vibe to read.
+- **Large enterprises** — the contact-person prompt looks for founders and owners on About pages. Enterprise procurement runs through a team, not a single named decision-maker.
+- **LinkedIn-first industries** — professional services, consulting, tech. The skill has no LinkedIn research step.
+- **US-heavy prospecting without a web presence** — contact extraction relies on legal disclosure pages that don't exist in the US; accuracy drops to About/Team page fallbacks only.
+
+For B2B SaaS targets or enterprise outreach, the profile structure and scoring logic are reusable but the research process and contact-person prompt would need significant rework.
+
 ## How it works
 
 Skills are loaded by Claude Code from `.claude/skills/<name>/SKILL.md`. When you type `/enrich` in Claude Code, it reads that file and executes the defined workflow using your MCP-connected tools (database, web search, browser).
