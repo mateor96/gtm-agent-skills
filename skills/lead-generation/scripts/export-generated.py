@@ -76,7 +76,7 @@ def main():
     parser.add_argument(
         "--project",
         required=True,
-        help="Supabase project ID (e.g. eowaulttcdbmcomuxbti)",
+        help="Supabase project ID (e.g. abcdefghijklmnopqrst)",
     )
     parser.add_argument(
         "--table",

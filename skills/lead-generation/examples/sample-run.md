@@ -15,7 +15,7 @@ Shows the full pipeline: discover → pre-screen → extract → dedup → inser
 
 ## Step 1–2: Load ICP, run status
 
-Agent reads `prompts/icp.md`. Confirms product: "Satsuki Matcha". ICP primary categories include `specialty_cafe`. No unfilled placeholders found.
+Agent reads `prompts/icp.md`. Confirms product: "[YOUR_PRODUCT]". ICP primary categories include `specialty_cafe`. No unfilled placeholders found.
 
 Status query result:
 ```

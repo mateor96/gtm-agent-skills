@@ -55,6 +55,20 @@ WHERE "Source" IS NOT NULL
   AND ("Notes" IS NULL OR length("Notes") < 200)
   AND created_at < NOW() - INTERVAL '48 hours';
 
+-- 9. Tile coverage progress by city
+SELECT
+  city,
+  COUNT(*)                                           AS total_tiles,
+  COUNT(*) FILTER (WHERE status = 'pending')         AS pending,
+  COUNT(*) FILTER (WHERE status = 'in_progress')     AS in_progress,
+  COUNT(*) FILTER (WHERE status = 'done')            AS done,
+  COUNT(*) FILTER (WHERE status = 'failed')          AS failed,
+  COALESCE(SUM(leads_inserted), 0)                   AS leads_inserted,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'done') / COUNT(*), 1) AS pct_done
+FROM public.tile_coverage
+GROUP BY city
+ORDER BY city;
+
 -- Combined one-shot status view (used by /generate status):
 SELECT
   COUNT(*)                                                                                     AS total_leads,

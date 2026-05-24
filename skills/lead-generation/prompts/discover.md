@@ -42,7 +42,9 @@ market as HIGH or MEDIUM for Overpass coverage.
 
 Endpoint: `https://overpass-api.de/api/interpreter`
 
-Query template (for a café in a German city — adapt amenity tag per venue type):
+**Two query modes — use the appropriate one:**
+
+**City-name mode** (default, when `--tile` is not active):
 ```
 [out:json][timeout:25];
 area["name"="<city>"]["admin_level"~"6|8"]->.a;
@@ -53,19 +55,39 @@ area["name"="<city>"]["admin_level"~"6|8"]->.a;
 out body;
 ```
 
-OSM amenity tag map:
-| ICP category | OSM tag |
-|---|---|
-| specialty_cafe, matcha_cafe, tea_room, health_food_cafe | `amenity=cafe` |
-| organic_restaurant | `amenity=restaurant` |
-| yoga_studio_with_cafe, wellness_studio | `leisure=fitness_centre` or `amenity=spa` |
-| deli_fine_food | `shop=deli` or `shop=cheese` |
-| concept_store_with_cafe | `shop=gift` (combine with `name` filter) |
+**Tile/bbox mode** (when `--tile` is active — always use this form):
+```
+[out:json][timeout:25];
+(
+  node["amenity"="cafe"]["name"](<bbox_south>,<bbox_west>,<bbox_north>,<bbox_east>);
+  way["amenity"="cafe"]["name"](<bbox_south>,<bbox_west>,<bbox_north>,<bbox_east>);
+);
+out body;
+```
+Replace `<bbox_*>` with the tile's exact coordinates from `tile_coverage`. The bbox query is
+geographically precise and never misidentifies city-name collisions (e.g. Berlin, NJ vs Berlin, DE).
 
-Extract from each OSM node: `name` tag, `addr:street` + `addr:housenumber` + `addr:postcode` for address, `website` tag if present (many nodes lack this — that is expected).
+OSM amenity tag map — adapt category names to match your `ICP_VENUE_TYPES` in `icp.md`:
+| ICP category (examples — replace with yours) | OSM tag |
+|---|---|
+| café-type categories (specialty_cafe, tea_room, health_food_cafe, etc.) | `amenity=cafe` |
+| restaurant-type categories (organic_restaurant, etc.) | `amenity=restaurant` |
+| wellness/fitness categories (yoga_studio_with_cafe, wellness_studio, etc.) | `leisure=fitness_centre` or `amenity=spa` |
+| deli / fine-food shop categories | `shop=deli` or `shop=cheese` |
+| concept store categories | `shop=gift` (combine with `name` filter) |
+
+Extract from each OSM node: `id` (node ID), `name` tag, `addr:street` + `addr:housenumber` +
+`addr:postcode` for address, `website` tag if present (many nodes lack this — that is expected).
+Always capture `id` — it is stored as `"OSM ID"` and enables exact dedup on subsequent runs.
 
 **Rate limit:** Maximum one Overpass query per run. Wait 3 seconds before any follow-up Overpass call.
-If Overpass returns HTTP 429, 504, or 0 results: skip this source, log `"overpass_skipped"`, continue to editorial.
+
+**Overpass error handling:**
+- HTTP 429: wait 10 seconds, retry once on `overpass.kumi.systems/api/interpreter` (same query). If still 429: skip, log `"overpass_skipped"`, continue to editorial.
+- HTTP 504: retry immediately on `overpass.kumi.systems/api/interpreter`. If still 504: skip, log `"overpass_skipped"`, continue to editorial.
+- Empty result (0 elements, no HTTP error): genuine empty area — do not retry. Log `"tile_empty"` and proceed (0 candidates from OSM).
+
+In tile mode, there is no editorial fallback. If both primary and mirror 504: mark tile `failed` (not `done`) and abort the run.
 
 ### 1c. Editorial guides
 
@@ -119,11 +141,14 @@ Output a JSON array only. Each element:
   "phone": null,
   "venue_type": "specialty_cafe",
   "source_label": "osm",
+  "osm_id": "987654321",
   "raw_snippet": "Specialty coffee, own roasting, direct trade beans from Ethiopia..."
 }
 ```
 
 **`source_label` values:** `"web"`, `"osm"`, `"editorial"`, `"yelp_snippet"`, `"ta_snippet"`
+
+**`osm_id`:** OSM node or way ID as a string. Only present for `source_label: "osm"`. Set to `null` for all other sources. Used for exact dedup — never fuzzy-match a candidate that has an `osm_id`.
 
 ---
 
