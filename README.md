@@ -12,7 +12,7 @@ Each skill is a self-contained agent definition: a `SKILL.md` that Claude Code l
 |---|---|---|---|
 | [Lead Enrichment](./skills/lead-enrichment/) | `/enrich` | Researches leads, writes profiles, scores fit, extracts contacts | ✅ Production |
 | [Lead Generation](./skills/lead-generation/) | `/generate` | Discovers venues matching your ICP and writes raw leads to your table | ✅ Available |
-| [Outreach](./skills/outreach/) | `/outreach` | Drafts personalized first-contact messages | 🚧 Planned |
+| [Outreach](./skills/outreach/) | `/outreach` | Drafts personalized first-contact emails, syncs replies, schedules followups | ✅ Available |
 
 ## Who this is for
 
